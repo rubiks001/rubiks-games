@@ -4,8 +4,9 @@
 @font-face { font-family: Baloo; font-weight: 500; src: url(/fonts/baloo-500.woff2); font-display: swap; }
 @font-face { font-family: Baloo; font-weight: 800; src: url(/fonts/baloo-800.woff2); font-display: swap; }
 
-:root { color-scheme: light dark; --bg: #fff; --ink: #1A1033; --soft: #5B5470; --accent: #7C3AED; --rule: #E4DCFF; --body: #1A1033; --top: #F3EFFD; }
-@media (prefers-color-scheme: dark) { :root { --bg: #140B2B; --ink: #F3EFFD; --soft: #C4B5FD; --accent: #A78BFA; --rule: #33235C; --body: #05020D; --top: #E4DCFF; } }
+/* Light by default; dark on request (theme.js). */
+:root { color-scheme: light; --bg: #fff; --ink: #1A1033; --soft: #5B5470; --accent: #7C3AED; --rule: #E4DCFF; --body: #1A1033; --top: #F3EFFD; }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #140B2B; --ink: #F3EFFD; --soft: #C4B5FD; --accent: #A78BFA; --rule: #33235C; --body: #05020D; --top: #E4DCFF; }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.55 Inter, system-ui, sans-serif; overflow-x: clip; }
@@ -13,10 +14,16 @@ header, main, footer { max-width: 1136px; margin: 0 auto; padding: 0 max(20px, e
 h1, h2, h3, p, ul { margin: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 
-header { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+header { display: flex; align-items: center; gap: 8px; min-height: 72px; }
 header a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.home { font-weight: 700; letter-spacing: -.02em; }
+.home { white-space: nowrap; margin-right: auto; font-weight: 700; letter-spacing: -.02em; }
 .out { font-size: 16px; color: var(--soft); }
+#theme { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--soft); cursor: pointer; }
+#theme:hover { color: var(--accent); }
+#theme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: inline; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .out:hover, footer a:hover { color: var(--accent); }
 
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 32px; padding: 40px 0 88px; }
@@ -76,4 +83,6 @@ footer a { color: inherit; display: inline-block; padding: 10px 0; }
   .scene svg { width: 32%; max-width: 170px; }
   .olopa ul { display: block; }
 }
+/* No room beside the switch; the footer links there too. */
+@media (max-width: 400px) { header .out { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
