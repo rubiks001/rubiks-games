@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rubiks Games</title>
+<meta name="description" content="Free games to play with your friends, right in the browser. Made by Rubiks.">
+<meta property="og:title" content="Rubiks Games">
+<meta property="og:description" content="Call your people. Let’s play.">
+<meta property="og:image" content="https://games.rubiks.website/og.png">
+<meta property="og:url" content="https://games.rubiks.website/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#140B2B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/touch-icon.png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/cube.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-current="page"><img src="/icon.svg" width="40" height="40" alt="">Rubiks Games</a>
+  <a class="out" href="https://rubiks.website">rubiks.website</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="words">
+      <h1>Call your people. <em>Let’s play.</em></h1>
+      <p>Free games by Rubiks. They open in your browser, so there’s nothing to download.</p>
+      <a class="go" href="/olopa/">Play Olopa</a>
+    </div>
+    <div class="toy">
+      <!-- The cube is a toy. Each game fills one square on its front: give the square's
+           <i> the class "game" and put the game's picture inside. -->
+      <div class="stage" aria-hidden="true"><div class="cube">
+        <div class="layer"><b class="cap top"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><b class="cap"></b><b class="front"><i></i><i></i><i></i></b><b class="right"><i></i><i></i><i></i></b><b class="back"><i></i><i></i><i></i></b><b class="left"><i></i><i></i><i></i></b></div>
+        <div class="layer"><b class="cap top"></b><b class="cap"></b><b class="front"><i></i><i class="game" style="background:#FFC20E"><svg viewBox="0 0 104 104"><rect x="8" y="36" width="88" height="32" rx="16" fill="#1B1035"/><g class="eyes"><circle cx="34" cy="52" r="8.5" fill="#fff"/><circle cx="70" cy="52" r="8.5" fill="#fff"/></g></svg></i><i></i></b><b class="right"><i></i><i></i><i></i></b><b class="back"><i></i><i></i><i></i></b><b class="left"><i></i><i></i><i></i></b></div>
+        <div class="layer"><b class="cap top"></b><b class="cap"></b><b class="front"><i></i><i></i><i></i></b><b class="right"><i></i><i></i><i></i></b><b class="back"><i></i><i></i><i></i></b><b class="left"><i></i><i></i><i></i></b></div>
+      </div></div>
+      <p>Every new game fills a square. Olopa got here first. Tap a row to twist it.</p>
+    </div>
+  </section>
+
+  <section class="games" aria-labelledby="games">
+    <h2 id="games">Games</h2>
+    <!-- One poster per game, each in that game's own colours and lettering. -->
+    <article class="olopa">
+      <div class="about">
+        <h3 aria-label="Olopa"><svg class="lines" viewBox="0 0 40 60" aria-hidden="true"><path d="M4 12H34" stroke="#7C3AED"/><path d="M12 30H34" stroke="#E63946"/><path d="M4 48H34" stroke="#1E5BD8"/></svg><svg class="who" aria-hidden="true"><use href="#cop"/></svg><span aria-hidden="true">L</span><svg class="who" aria-hidden="true"><use href="#ole"/></svg><span aria-hidden="true">PA</span></h3>
+        <p class="line">Pick a paper. Hold your face. Catch the thief.</p>
+        <p>The police catch thief paper game, now on your phone. Everyone gets a secret role, and the police gets one guess.</p>
+        <ul><li>3–10 players</li><li>Room code or one phone</li><li>No account needed</li></ul>
+        <a class="play" href="/olopa/">Play Olopa</a>
+      </div>
+      <div class="scene" aria-hidden="true"><svg><use href="#cop"/></svg><svg><use href="#ole"/></svg><b>Hold am!</b></div>
+    </article>
+  </section>
+</main>
+
+<footer>Made in Lagos by <a href="https://rubiks.website">Rubiks</a></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="cop" viewBox="0 0 104 104" overflow="visible"><path d="M52 6A46 46 0 0 0 52 98Z" fill="#E63946"/><path d="M52 6A46 46 0 0 1 52 98Z" fill="#1E5BD8"/><circle cx="52" cy="52" r="46" fill="none" stroke="#1B1035" stroke-width="6"/><circle cx="52" cy="56" r="18" fill="#FFF6E0" stroke="#1B1035" stroke-width="5"/><path d="M8 16Q52-44 96 16Z" fill="#1E5BD8" stroke="#1B1035" stroke-width="5" stroke-linejoin="round"/><rect x="4" y="10" width="96" height="16" rx="8" fill="#12245E" stroke="#1B1035" stroke-width="5"/><polygon points="52,-24 55.5,-14.9 65.3,-14.3 57.7,-8.1 60.2,1.3 52,-4 43.8,1.3 46.3,-8.1 38.7,-14.3 48.5,-14.9" fill="#FFC20E" stroke="#1B1035" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="ole" viewBox="0 0 104 104" overflow="visible"><circle cx="52" cy="52" r="46" fill="#FFC20E" stroke="#1B1035" stroke-width="6"/><rect x="14" y="38" width="76" height="26" rx="13" fill="#1B1035"/><circle cx="36" cy="51" r="7" fill="#fff"/><circle cx="68" cy="51" r="7" fill="#fff"/></symbol>
+</defs></svg>
+</body></html>

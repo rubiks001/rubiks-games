@@ -1,0 +1,11 @@
+{
+  "name": "rubiks-games",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "wrangler dev --port 4322",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.176.0" }
+}

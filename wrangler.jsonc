@@ -1,0 +1,9 @@
+{
+  // The front page at games.rubiks.website. It owns the hostname; each game's
+  // route takes priority over it for that game's path.
+  "name": "rubiks-games-hub",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "games.rubiks.website", "custom_domain": true }],
+  "assets": { "directory": "public" }
+}
