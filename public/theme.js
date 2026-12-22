@@ -22,3 +22,10 @@ button.addEventListener('click', () => {
     { duration: 750, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
   )).catch(() => {}); // skipped by a second press: the theme has still changed
 });
+
+// The logo goes home. Already home, it goes back to the top.
+document.querySelector('.home').addEventListener('click', (e) => {
+  if (location.pathname !== '/' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+});

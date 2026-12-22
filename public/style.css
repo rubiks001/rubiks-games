@@ -14,7 +14,8 @@ header, main, footer { max-width: 1136px; margin: 0 auto; padding: 0 max(20px, e
 h1, h2, h3, p, ul { margin: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 
-header { display: flex; align-items: center; gap: 8px; min-height: 72px; }
+/* Stays in view; its background runs the full width while its contents line up with the page. */
+header { --side: max(20px, (100% - 1096px) / 2); position: sticky; top: 0; z-index: 10; max-width: none; padding: 0 max(var(--side), env(safe-area-inset-right)) 0 max(var(--side), env(safe-area-inset-left)); display: flex; align-items: center; gap: 8px; min-height: 72px; background: var(--bg); border-bottom: 1px solid var(--rule); }
 header a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .home { white-space: nowrap; margin-right: auto; font-weight: 700; letter-spacing: -.02em; }
 .out { font-size: 16px; color: var(--soft); }
